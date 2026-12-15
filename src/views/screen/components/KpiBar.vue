@@ -17,9 +17,9 @@ import { kpis } from "../data";
       </div>
       <div class="value">
         <AnimatedNumber :value="k.value" :decimals="k.decimals" class="num-main" :style="{ color: k.color }" />
+        <span class="unit">{{ k.unit }}</span>
       </div>
       <div class="sub">{{ k.sub }}</div>
-      <div class="share"><i :style="{ width: `${k.share}%` }" /></div>
     </div>
 
     <div class="kpi weather" :style="{ '--c': '#3ad4ff', animationDelay: '360ms' }">
@@ -138,22 +138,6 @@ import { kpis } from "../data";
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.share {
-  position: absolute;
-  left: 16px;
-  right: 14px;
-  bottom: 8px;
-  height: 4px;
-  margin: 0;
-  background: rgba(4, 16, 28, 0.65);
-}
-
-.share i {
-  display: block;
-  height: 100%;
-  background: var(--c);
 }
 
 .weather {

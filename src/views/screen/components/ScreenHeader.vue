@@ -46,7 +46,7 @@ function signOut() {
   <header class="head">
     <div class="side">
       <el-tooltip content="进入菜单" placement="bottom">
-        <button type="button" class="logo" @click="router.push('/monitor/map')">
+        <button type="button" class="logo" @click="router.push('/monitor/vehicle-list')">
           <i class="ri-shield-check-line" />
         </button>
       </el-tooltip>
@@ -68,7 +68,7 @@ function signOut() {
 
     <div class="title">
       <span class="eyebrow">Airside Safety Center</span>
-      <h1 title="首都机场（飞行区）电动车辆安全运行监控管理平台">首都机场车辆监控</h1>
+      <h1 title="XXX机场车辆安全运行监控平台">XXX机场车辆安全运行监控平台</h1>
     </div>
 
     <div class="side is-end">

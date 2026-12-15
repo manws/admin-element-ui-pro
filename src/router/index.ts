@@ -27,7 +27,7 @@ export const constantRoutes: RouteRecordRaw[] = [
     path: "/screen",
     name: "SafetyScreen",
     component: () => import("@/views/screen/index.vue"),
-    meta: { hidden: true, title: "安全监控大屏" },
+    meta: { title: "大屏显示", icon: "nav-monitor" },
   },
 
   {
@@ -52,7 +52,7 @@ export const constantRoutes: RouteRecordRaw[] = [
 
   {
     path: "/dashboard",
-    redirect: "/monitor/map",
+    redirect: "/monitor/vehicle-list",
     meta: { hidden: true },
   },
 
@@ -61,24 +61,24 @@ export const constantRoutes: RouteRecordRaw[] = [
   // isRemoteRoute=true 时由后端菜单动态生成）
   // ============================================
 
-  // 监控预警
+  // 车辆监控
   {
     path: "/monitor",
     component: Layout,
-    redirect: "/monitor/map",
-    meta: { title: "监控预警", icon: "nav-monitor" },
+    redirect: "/monitor/vehicle-list",
+    meta: { title: "车辆监控", icon: "nav-vehicle" },
     children: [
       {
         path: "map",
         component: () => import("@/views/monitor/map.vue"),
         name: "MonitorMap",
-        meta: { title: "地图监控", icon: "nav-location", affix: true, keepAlive: true },
+        meta: { title: "地图监控", icon: "nav-location", hidden: true, keepAlive: true },
       },
       {
         path: "vehicle-list",
         component: () => import("@/views/monitor/vehicle-list.vue"),
         name: "MonitorVehicleList",
-        meta: { title: "车辆监控", icon: "nav-vehicle", keepAlive: true },
+        meta: { title: "车辆监控", icon: "nav-vehicle", affix: true, keepAlive: true },
       },
       {
         path: "vehicle-detail",
@@ -96,7 +96,7 @@ export const constantRoutes: RouteRecordRaw[] = [
         path: "heatmap",
         component: () => import("@/views/monitor/heatmap.vue"),
         name: "MonitorHeatmap",
-        meta: { title: "充电热力图", icon: "nav-heatmap", keepAlive: true },
+        meta: { title: "充电热力图", icon: "nav-heatmap", hidden: true, keepAlive: true },
       },
     ],
   },
@@ -140,7 +140,7 @@ export const constantRoutes: RouteRecordRaw[] = [
     path: "/base",
     component: Layout,
     redirect: "/base/vehicle",
-    meta: { title: "基础数据", icon: "nav-database" },
+    meta: { title: "基础数据", icon: "nav-database", hidden: true },
     children: [
       {
         path: "vehicle",
@@ -165,6 +165,34 @@ export const constantRoutes: RouteRecordRaw[] = [
         component: () => import("@/views/base/bms.vue"),
         name: "BaseBms",
         meta: { title: "BMS厂家管理", icon: "el-icon-office-building", keepAlive: true },
+      },
+    ],
+  },
+
+  // 报告信息
+  {
+    path: "/report",
+    component: Layout,
+    redirect: "/report/simple",
+    meta: { title: "报告信息", icon: "nav-report", alwaysShow: true },
+    children: [
+      {
+        path: "center",
+        component: () => import("@/views/report/index.vue"),
+        name: "ReportCenter",
+        meta: { title: "运行报告", icon: "nav-report", hidden: true, keepAlive: true },
+      },
+      {
+        path: "simple",
+        component: () => import("@/views/catalog/index.vue"),
+        name: "ReportSimple",
+        meta: { title: "简单报告", catalog: "simpleReport", keepAlive: true },
+      },
+      {
+        path: "charge",
+        component: () => import("@/views/catalog/index.vue"),
+        name: "ReportCharge",
+        meta: { title: "充电报告", catalog: "chargeReport", keepAlive: true },
       },
     ],
   },
@@ -219,19 +247,29 @@ export const constantRoutes: RouteRecordRaw[] = [
     ],
   },
 
-  // 授权管理
+  // 用户管理
   {
-    path: "/system",
+    path: "/user",
     component: Layout,
-    redirect: "/system/user",
-    meta: { title: "授权管理", icon: "el-icon-user", alwaysShow: true },
+    redirect: "/user/list",
+    meta: { title: "用户管理", icon: "nav-user" },
     children: [
       {
-        path: "user",
+        path: "list",
         component: () => import("@/views/system/user.vue"),
         name: "SystemUser",
         meta: { title: "用户管理", icon: "nav-user", keepAlive: true },
       },
+    ],
+  },
+
+  // 授权管理
+  {
+    path: "/system",
+    component: Layout,
+    redirect: "/system/role",
+    meta: { title: "授权管理", icon: "el-icon-user", alwaysShow: true },
+    children: [
       {
         path: "role",
         component: () => import("@/views/catalog/index.vue"),
@@ -259,33 +297,6 @@ export const constantRoutes: RouteRecordRaw[] = [
     ],
   },
 
-  // 报告信息
-  {
-    path: "/report",
-    component: Layout,
-    redirect: "/report/center",
-    meta: { title: "报告信息", icon: "nav-report", alwaysShow: true },
-    children: [
-      {
-        path: "center",
-        component: () => import("@/views/report/index.vue"),
-        name: "ReportCenter",
-        meta: { title: "运行报告", icon: "nav-report", keepAlive: true },
-      },
-      {
-        path: "simple",
-        component: () => import("@/views/catalog/index.vue"),
-        name: "ReportSimple",
-        meta: { title: "简单报告", catalog: "simpleReport", keepAlive: true },
-      },
-      {
-        path: "charge",
-        component: () => import("@/views/catalog/index.vue"),
-        name: "ReportCharge",
-        meta: { title: "充电报告", catalog: "chargeReport", keepAlive: true },
-      },
-    ],
-  },
 ];
 
 /**

@@ -36,7 +36,7 @@ const { screenRef, screenStyle, frameStyle } = useScreenScale(1920);
           <KpiBar />
           <div class="board">
             <div class="col">
-              <BasePanel class="span-440" title="全部单位在线分布" sub="Online Units" index="01">
+              <BasePanel class="span-440" title="全部单位在线分布" sub="Online Units" icon="ri-pie-chart-2-line" :order="1">
                 <template #extra><span class="extra-note num">1,626 辆</span></template>
                 <div class="unit-body">
                   <div class="donut-fit">
@@ -50,7 +50,7 @@ const { screenRef, screenStyle, frameStyle } = useScreenScale(1920);
                   </div>
                 </div>
               </BasePanel>
-              <BasePanel class="span-376" title="电池评估" sub="Battery Grade" index="02">
+              <BasePanel class="span-376" title="电池评估" sub="Battery Grade" icon="ri-battery-2-charge-line" :order="2">
                 <template #extra><span class="extra-note num">全量 1,936 辆</span></template>
                 <div class="grade-body">
                   <div class="grade-unit">车辆数（辆）</div>
@@ -68,7 +68,7 @@ const { screenRef, screenStyle, frameStyle } = useScreenScale(1920);
             </div>
 
             <div class="col">
-              <BasePanel class="span-528" title="机场车辆实时位置" sub="Gps Live Map" index="03">
+              <BasePanel class="span-528" title="机场车辆实时位置" sub="Gps Live Map" icon="ri-map-pin-2-line" :order="3">
                 <template #extra>
                   <div class="map-key">
                     <span v-for="item in mapLegend" :key="item.name">
@@ -95,20 +95,7 @@ const { screenRef, screenStyle, frameStyle } = useScreenScale(1920);
                   </div>
                 </div>
               </BasePanel>
-              <BasePanel class="span-288" title="单车里程 Top5" sub="Mileage Rank" index="04">
-                <template #extra><span class="extra-note">单位：万 km</span></template>
-                <div class="rank">
-                  <div v-for="item in mileage" :key="item.plate" class="rank-row">
-                    <span class="rank-plate">{{ item.plate }}</span>
-                    <div class="track"><i :style="{ width: `${(item.value / mileageMax) * 100}%` }" /></div>
-                    <span class="num rank-val">{{ item.value.toFixed(1) }}</span>
-                  </div>
-                </div>
-              </BasePanel>
-            </div>
-
-            <div class="col">
-              <BasePanel class="span-440" title="最近告警" sub="Latest 5" index="05">
+              <BasePanel class="span-288" title="最近告警" sub="Latest 5" icon="ri-alarm-warning-line" :order="4">
                 <div class="alarm-list">
                   <div
                     v-for="item in recentAlarms"
@@ -128,7 +115,10 @@ const { screenRef, screenStyle, frameStyle } = useScreenScale(1920);
                   </div>
                 </div>
               </BasePanel>
-              <BasePanel class="span-376" title="告警统计" sub="Alarm Mix" index="06">
+            </div>
+
+            <div class="col">
+              <BasePanel class="span-440" title="告警统计" sub="Alarm Mix" icon="ri-bar-chart-grouped-line" :order="5">
                 <template #extra><span class="extra-note">当日 23 条 · 示意</span></template>
                 <div class="stat-body">
                   <div class="donut-fit">
@@ -139,6 +129,16 @@ const { screenRef, screenStyle, frameStyle } = useScreenScale(1920);
                       <i class="swatch" :style="{ background: item.color }" />
                       {{ item.name }}
                     </span>
+                  </div>
+                </div>
+              </BasePanel>
+              <BasePanel class="span-376" title="单车里程 Top5" sub="Mileage Rank" icon="ri-route-line" :order="6">
+                <template #extra><span class="extra-note">单位：万 km</span></template>
+                <div class="rank">
+                  <div v-for="item in mileage" :key="item.plate" class="rank-row">
+                    <span class="rank-plate">{{ item.plate }}</span>
+                    <div class="track"><i :style="{ width: `${(item.value / mileageMax) * 100}%` }" /></div>
+                    <span class="num rank-val">{{ item.value.toFixed(1) }}</span>
                   </div>
                 </div>
               </BasePanel>
@@ -448,17 +448,18 @@ header {
 .alarm-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 0 10px 8px;
+  height: 100%;
+  min-height: 0;
+  padding: 2px 10px 4px;
 }
 
 .alarm-row {
   display: flex;
-  flex: none;
+  flex: 1 1 0;
   align-items: center;
   gap: 8px;
-  min-height: 32px;
-  padding: 4px 8px;
+  min-height: 0;
+  padding: 0 8px;
   background: transparent;
   border-bottom: 1px solid rgba(90, 196, 255, 0.08);
 }
@@ -493,6 +494,7 @@ header {
   overflow: hidden;
   font-size: 13px;
   font-weight: 500;
+  line-height: 16px;
   color: var(--c);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -501,6 +503,7 @@ header {
 .alarm-time,
 .alarm-meta {
   font-size: 11px;
+  line-height: 14px;
   color: #5d8eaa;
 }
 

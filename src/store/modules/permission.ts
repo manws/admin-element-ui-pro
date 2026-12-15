@@ -55,10 +55,11 @@ export const usePermissionStore = defineStore("permission", () => {
       }
 
       const isSuper = useUserStoreHook().userInfo.roles?.includes(ROLE_ROOT);
+      const adminOnly = new Set(["/system", "/user"]);
       const visibleRoutes = isSuper
         ? constantRoutes
         : constantRoutes.map((route) =>
-            route.path === "/system"
+            adminOnly.has(route.path)
               ? { ...route, meta: { ...route.meta, hidden: true } }
               : route,
           );

@@ -153,7 +153,7 @@ export function useCommandPalette() {
         ? route.path
         : `${parentPath}${parentPath.endsWith("/") ? "" : "/"}${route.path}`;
 
-      if (excludedPaths.includes(route.path) || isExternal(route.path)) return;
+      if (route.meta?.hidden || excludedPaths.includes(route.path) || isExternal(route.path)) return;
 
       if (route.children) {
         loadRoutes(route.children, path);

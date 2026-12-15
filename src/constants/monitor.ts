@@ -49,6 +49,16 @@ export const VEHICLE_BRANDS = [
 ] as const;
 
 /** 运营分公司 */
+/** 所属单位，和运行公司分开 */
+export const ORG_UNITS = [
+  "飞行区运行科",
+  "地服客运部",
+  "能源保障部",
+  "机务维修队",
+  "勤务调度室",
+  "货运操作部",
+] as const;
+
 export const COMPANIES = [
   "首都机场飞行区管理部",
   "首都机场地服公司",

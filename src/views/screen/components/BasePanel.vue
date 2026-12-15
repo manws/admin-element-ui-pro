@@ -4,11 +4,12 @@ import { computed } from "vue";
 const props = defineProps<{
   title: string;
   sub?: string;
-  index?: string;
+  icon?: string;
+  order?: number;
   alarm?: boolean;
 }>();
 
-const delay = computed(() => `${(Number(props.index) || 0) * 70}ms`);
+const delay = computed(() => `${(props.order ?? 0) * 70}ms`);
 </script>
 
 <template>
@@ -16,7 +17,7 @@ const delay = computed(() => `${(Number(props.index) || 0) * 70}ms`);
     <div class="panel">
       <header class="panel-head">
         <div class="head-main">
-          <span v-if="index" class="panel-index num">{{ index }}</span>
+          <i v-if="icon" class="panel-ico" :class="icon" />
           <h3 class="panel-title">{{ title }}</h3>
           <span v-if="sub" class="panel-sub">{{ sub }}</span>
         </div>
@@ -112,18 +113,16 @@ const delay = computed(() => `${(Number(props.index) || 0) * 70}ms`);
   background: linear-gradient(90deg, transparent, rgba(90, 210, 255, 0.55), transparent);
 }
 
-.panel-index {
-  display: inline;
-  min-width: 22px;
-  margin: 0 10px 0 0;
-  font-size: 11px;
+.panel-ico {
+  display: inline-block;
+  margin: 0 8px 0 0;
+  font-size: 16px;
   line-height: 1;
-  letter-spacing: 0.08em;
-  vertical-align: baseline;
+  vertical-align: -2px;
   color: #3ad4ff;
 }
 
-.is-alarm .panel-index {
+.is-alarm .panel-ico {
   color: #ff6b6b;
 }
 

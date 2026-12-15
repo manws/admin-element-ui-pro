@@ -167,13 +167,13 @@ onMounted(load);
   }
 
   &.is-online {
-    color: #5ee3bf;
-    background: rgb(94 227 191 / 14%);
+    color: #16a34a;
+    background: rgb(22 163 74 / 14%);
   }
 
   &.is-offline {
-    color: #ff9e7a;
-    background: rgb(255 158 122 / 14%);
+    color: #dc2626;
+    background: rgb(220 38 38 / 14%);
   }
 }
 

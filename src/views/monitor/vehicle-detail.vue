@@ -30,14 +30,14 @@
 
       <h3 class="block-title">基本信息</h3>
       <el-descriptions :column="3" border>
-        <el-descriptions-item label="所属单位">{{ view?.company }}</el-descriptions-item>
+        <el-descriptions-item label="所属单位">{{ view?.orgUnit }}</el-descriptions-item>
         <el-descriptions-item label="运行公司">{{ view?.company }}</el-descriptions-item>
         <el-descriptions-item label="车辆类型">{{ view?.category }}</el-descriptions-item>
         <el-descriptions-item label="车品牌">{{ view?.brand }}</el-descriptions-item>
         <el-descriptions-item label="注册日期">{{ view?.factoryTime }}</el-descriptions-item>
         <el-descriptions-item label="车辆识别码">{{ view?.vin }}</el-descriptions-item>
         <el-descriptions-item label="车牌号">{{ view?.plateNumber }}</el-descriptions-item>
-        <el-descriptions-item label="车架号">{{ view?.vin }}</el-descriptions-item>
+        <el-descriptions-item label="车架号">{{ view?.frameNo }}</el-descriptions-item>
         <el-descriptions-item label="电池类型">{{ view?.batteryModel }}</el-descriptions-item>
       </el-descriptions>
 
@@ -63,30 +63,17 @@
         <!-- 整车状态 -->
         <el-tab-pane label="整车状态" name="status">
           <el-descriptions :column="4" border>
-            <el-descriptions-item label="行驶速度">{{ view?.speed }} km/h</el-descriptions-item>
-            <el-descriptions-item label="当前 SOC">{{ view?.soc }}%</el-descriptions-item>
             <el-descriptions-item label="整车功率">{{ view?.power }} kW</el-descriptions-item>
-            <el-descriptions-item label="总电压">{{ view?.voltage }} V</el-descriptions-item>
-            <el-descriptions-item label="总电流">{{ view?.current }} A</el-descriptions-item>
+            <el-descriptions-item label="SOC(%)">{{ view?.soc }}</el-descriptions-item>
+            <el-descriptions-item label="总电压(V)">{{ view?.voltage }}</el-descriptions-item>
+            <el-descriptions-item label="总电流(A)">{{ view?.current }}</el-descriptions-item>
             <el-descriptions-item label="车辆状态">{{ view?.vehicleStatus }}</el-descriptions-item>
             <el-descriptions-item label="充电状态">{{ chargingText(view?.chargingStatus) }}</el-descriptions-item>
             <el-descriptions-item label="运行模式">{{ view?.runningMode }}</el-descriptions-item>
-            <el-descriptions-item label="累计里程">{{ (view?.totalMileage ?? 0).toLocaleString() }} km</el-descriptions-item>
-            <el-descriptions-item label="今日里程">{{ view?.todayMileage }} km</el-descriptions-item>
-            <el-descriptions-item label="档位">{{ view?.gear }}</el-descriptions-item>
-            <el-descriptions-item label="绝缘电阻">{{ view?.insulationResistance }} kΩ</el-descriptions-item>
-            <el-descriptions-item label="上报间隔">{{ view?.reportInterval }} s</el-descriptions-item>
-          </el-descriptions>
-        </el-tab-pane>
-
-        <!-- 极值信息 + 驱动电机 -->
-        <el-tab-pane label="极值信息" name="extremum">
-          <el-descriptions :column="4" border class="mb-4">
-            <el-descriptions-item label="单体最高电压">{{ view?.cellMaxVoltage }} V · {{ view?.cellMaxIndex }} 号</el-descriptions-item>
-            <el-descriptions-item label="单体最低电压">{{ view?.cellMinVoltage }} V · {{ view?.cellMinIndex }} 号</el-descriptions-item>
-            <el-descriptions-item label="单体最高温度">{{ view?.cellMaxTemp }} ℃ · 探针 {{ view?.probeMaxIndex }}</el-descriptions-item>
-            <el-descriptions-item label="单体最低温度">{{ view?.cellMinTemp }} ℃ · 探针 {{ view?.probeMinIndex }}</el-descriptions-item>
-            <el-descriptions-item label="温差">{{ tempGap }} ℃</el-descriptions-item>
+            <el-descriptions-item label="累计里程(km)">{{ (view?.totalMileage ?? 0).toLocaleString() }}</el-descriptions-item>
+            <el-descriptions-item label="今日里程(km)">{{ view?.todayMileage }}</el-descriptions-item>
+            <el-descriptions-item label="挡位">{{ view?.gear }}</el-descriptions-item>
+            <el-descriptions-item label="绝缘电阻(kΩ)">{{ view?.insulationResistance }}</el-descriptions-item>
           </el-descriptions>
         </el-tab-pane>
 
@@ -94,17 +81,16 @@
           <el-table :data="shownMotors" border>
             <el-table-column prop="index" label="电机序号" width="90" />
             <el-table-column prop="status" label="电机状态" width="110" />
-            <el-table-column prop="controllerCurrent" label="控制器电流(A)" />
-            <el-table-column prop="controllerVoltage" label="控制器电压(V)" />
-            <el-table-column prop="speed" label="转速(rpm)" />
-            <el-table-column prop="torque" label="转矩(N·m)" />
-            <el-table-column prop="temperature" label="温度(℃)" />
+            <el-table-column prop="controllerCurrent" label="控制器电流" />
+            <el-table-column prop="controllerVoltage" label="控制器电压" />
+            <el-table-column prop="speed" label="电机转速" />
+            <el-table-column prop="torque" label="电机转矩" />
+            <el-table-column prop="temperature" label="电机温度" />
           </el-table>
         </el-tab-pane>
 
         <!-- 告警信息 -->
         <el-tab-pane label="告警信息" name="alarm">
-          <el-checkbox v-model="onlyOpen" class="hint">只看未恢复</el-checkbox>
           <el-table :data="alarmRows" border>
             <el-table-column prop="faultTime" label="告警时间" width="180" />
             <el-table-column label="告警等级" width="100">
@@ -156,7 +142,6 @@
 
         <el-tab-pane label="原始报文" name="raw">
           <pre class="raw-frame">{{ view?.lastFrame || "暂无报文" }}</pre>
-          <pre class="raw-frame">{{ view?.lastFrameAscii }}</pre>
         </el-tab-pane>
       </el-tabs>
     </section>
@@ -178,7 +163,6 @@ const router = useRouter();
 const detail = ref<VehicleDetail>();
 const activeTab = ref("status");
 const snapshotIndex = ref<number | null>(null);
-const onlyOpen = ref(false);
 let timer: ReturnType<typeof setInterval> | null = null;
 
 const view = computed(() => {
@@ -206,12 +190,6 @@ const snapshotLabel = computed(() => {
   const index = snapshotIndex.value;
   if (index == null) return "";
   return detail.value?.batteryCurve[index]?.time ?? "";
-});
-
-const tempGap = computed(() => {
-  const current = view.value;
-  if (!current) return "--";
-  return (current.cellMaxTemp - current.cellMinTemp).toFixed(1);
 });
 
 const shownMotors = computed(() => {
@@ -270,10 +248,9 @@ const cellTempOption = computed(() => ({
   series: [{ type: "bar", data: (view.value?.cells ?? []).map((cell) => cell.temperature), itemStyle: { color: "#E6A16C" } }],
 }));
 
-const alarmRows = computed(() => {
-  const list = [...(view.value?.alarmList ?? [])].sort((a, b) => b.faultTime.localeCompare(a.faultTime));
-  return onlyOpen.value ? list.filter((item) => !item.recovered) : list;
-});
+const alarmRows = computed(() =>
+  [...(view.value?.alarmList ?? [])].sort((a, b) => b.faultTime.localeCompare(a.faultTime)),
+);
 
 const recentAlarms = computed(() => alarmRows.value.slice(0, 5));
 

@@ -24,9 +24,13 @@ export interface Vehicle {
   selfNumber: string;
   /** 车牌号 */
   plateNumber: string;
-  /** 车架号 VIN */
+  /** 车辆识别码 VIN */
   vin: string;
-  /** 运营公司 / 分公司 */
+  /** 车架号 */
+  frameNo: string;
+  /** 所属单位 */
+  orgUnit: string;
+  /** 运行公司 / 运营分公司 */
   company: string;
   /** 是否监控 */
   monitorFlag: boolean;

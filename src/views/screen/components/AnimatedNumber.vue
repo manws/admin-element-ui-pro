@@ -34,5 +34,12 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 </script>
 
 <template>
-  <span class="num">{{ Number.isFinite(value) ? display.toFixed(decimals) : "--" }}</span>
+  <span class="num">{{
+    Number.isFinite(value)
+      ? display.toLocaleString("en-US", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        })
+      : "--"
+  }}</span>
 </template>

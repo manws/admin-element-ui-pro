@@ -13,7 +13,7 @@
     <section class="chart-row">
       <article class="panel">
         <p class="kicker">轨迹</p>
-        <h3>历史轨迹</h3>
+        <h3>车辆轨迹图</h3>
         <div class="legend">
           <span><i class="status-dot is-online" />正常行驶</span>
           <span><i class="status-dot is-charging" />充电段</span>
@@ -32,8 +32,8 @@
     </section>
 
     <section class="panel">
-      <p class="kicker">回放</p>
-      <h3>回放控制</h3>
+      <p class="kicker">时间</p>
+      <h3>时间轴</h3>
       <div class="player">
         <el-button type="primary" @click="togglePlay">{{ playing ? "暂停" : "播放" }}</el-button>
         <div class="timeline">
@@ -53,7 +53,7 @@
       <el-descriptions :column="3" border class="status-grid">
         <el-descriptions-item label="车辆状态">{{ currentPoint?.vehicleStatus ?? "--" }}</el-descriptions-item>
         <el-descriptions-item label="充电状态">{{ currentPoint?.state === "charging" ? "充电" : "未充电" }}</el-descriptions-item>
-        <el-descriptions-item label="运行模式">{{ currentPoint?.vehicleStatus ?? "--" }}</el-descriptions-item>
+        <el-descriptions-item label="运行模式">{{ detail?.runningMode ?? "--" }}</el-descriptions-item>
         <el-descriptions-item label="当前挡位">{{ currentPoint?.gear ?? "--" }}</el-descriptions-item>
         <el-descriptions-item label="总行驶里程">{{ detail?.totalMileage ?? "--" }} km</el-descriptions-item>
         <el-descriptions-item label="绝缘电阻">{{ currentPoint?.insulationResistance ?? "--" }} kΩ</el-descriptions-item>
